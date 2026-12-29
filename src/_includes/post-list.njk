@@ -1,0 +1,15 @@
+<ul class="post-list">
+    {% for post in entries %}
+        <li>
+            <a class="post-link" href="{{ post.url | clean }}">
+                <time datetime="{{ post.date.toISOString() }}">{{ post.date | readableDate }}</time>
+                <div>
+                    {% if seriesName %}<small>Part {{ post.data.order }} of {{ post.data.seriesTotal }}</small>{% endif %}
+                    <{{ "h3" if page.url == "/" else "h2" }}>{{ post.data.title }}</{{ "h3" if page.url == "/" else "h2" }}>
+                    {% if page.url != "/" %}<p>{{ post.data.description }}</p>{% endif %}
+                </div>
+                <span aria-hidden="true">→</span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

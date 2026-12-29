@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <script>
+            (function () {
+                var saved;
+                try { saved = localStorage.getItem('theme'); } catch {}
+                var theme = saved
+                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            })();
+        </script>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {%- set isPost = page.url.startsWith("/posts/") %}
+        {%- set pageTitle = (title ~ " · " ~ site.title) if title else site.title %}
+        {%- set pageDesc = description or site.description %}
+        {%- set canonical = site.url ~ (page.url | clean) %}
+        {%- set ogImage = site.url ~ (image or "/assets/pp.jpeg") %}
+        <title>{{ pageTitle | escape }}</title>
+        <meta name="description" content="{{ pageDesc | escape }}">
+        {% if robots %}<meta name="robots" content="{{ robots | escape }}">{% endif %}
+        {% if robots | indexable %}<link rel="canonical" href="{{ canonical | escape }}">{% endif %}
+        <meta name="author" content="{{ site.title | escape }}">
+
+        <meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+        <meta property="og:title" content="{{ pageTitle | escape }}">
+        <meta property="og:description" content="{{ pageDesc | escape }}">
+        {% if robots | indexable %}<meta property="og:url" content="{{ canonical | escape }}">{% endif %}
+        <meta property="og:site_name" content="{{ site.title | escape }}">
+        <meta property="og:image" content="{{ ogImage | escape }}">
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ pageTitle | escape }}">
+        <meta name="twitter:description" content="{{ pageDesc | escape }}">
+        <meta name="twitter:image" content="{{ ogImage | escape }}">
+        <link rel="icon" href="/assets/favicon.ico?v=ay1" sizes="16x16 32x32 48x48">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=ay1">
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=ay1">
+        <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=ay1">
+        <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ay1">
+        <link rel="manifest" href="/assets/site.webmanifest?v=ay1">
+        <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/styles/root.css">
+        {% if page.url == "/" %}<link rel="stylesheet" href="/styles/home.css">{% endif %}
+        {% if pageClass == "article" %}<link rel="stylesheet" href="/styles/article.css">{% endif %}
+        {% if pageClass == "contact" %}<link rel="stylesheet" href="/styles/contact.css">{% endif %}
+        {% if page.url == "/" or (page.url | clean) == "/posts" or page.url.startsWith("/series") %}
+            <link rel="stylesheet" href="/styles/writings.css">
+        {% endif %}
+
+        {%- if page.url == "/" %}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Alparslan Yilmaz",
+            "url": {{ site.url | dump | safe }},
+            "jobTitle": "Software Engineer",
+            "image": {{ ogImage | dump | safe }},
+            "sameAs": [
+                "https://github.com/alparslanyilmaaz",
+                "https://linkedin.com/in/alparslanylmaz",
+                "https://instagram.com/olporslon",
+                "https://x.com/olporslon"
+            ]
+        }
+        </script>
+        {%- elif isPost and (robots | indexable) %}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": {{ title | dump | safe }},
+            "description": {{ pageDesc | dump | safe }},
+            "url": {{ canonical | dump | safe }},
+            "mainEntityOfPage": {{ canonical | dump | safe }},
+            "datePublished": {{ page.date.toISOString() | dump | safe }},
+            "image": {{ ogImage | dump | safe }},
+            "author": {
+                "@type": "Person",
+                "name": "Alparslan Yilmaz",
+                "url": {{ site.url | dump | safe }}
+            }
+        }
+        </script>
+        {%- endif %}
+
+		<!-- Privacy-friendly analytics by Plausible -->
+		<script async src="https://plausible.io/js/pa-TvCwFzIBbzmYxoz_FobIH.js"></script>
+		<script>
+			window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+			plausible.init()
+		</script>
+    </head>
+    <body>
+        {% include "header.njk" %}
+        <main id="main" class="wrap {{ pageClass }}">
+            {% if pageClass == "article" %}
+                <article>
+                    {% if isPost %}
+                        <header class="byline">
+                            <a href="/posts">Writing</a> /
+                            <time datetime="{{ page.date.toISOString() }}">{{ page.date | readableDate }}</time>
+                            {% if series %} · <a href="/series/{{ series | slug }}/">{{ series }} · Part {{ order }}</a>{% endif %}
+                        </header>
+                        <h1>{{ title | escape }}</h1>
+                        <p class="author">By <a href="/">{{ site.title | escape }}</a></p>
+                    {% elif lastUpdated %}
+                        <p class="byline">Last updated {{ lastUpdated }}</p>
+                    {% endif %}
+                    {{ content | safe }}
+                    {% if isPost %}<hr><a href="/posts">← All writing</a>{% endif %}
+                </article>
+            {% else %}
+                {{ content | safe }}
+            {% endif %}
+        </main>
+        {% include "footer.njk" %}
+    </body>
+</html>

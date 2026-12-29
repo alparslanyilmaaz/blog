@@ -1,0 +1,19 @@
+{
+    "name": "Alparslan Yilmaz",
+    "short_name": "Alparslan",
+    "icons": [
+        {
+            "src": "/assets/android-chrome-192x192.png?v=ay1",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/android-chrome-512x512.png?v=ay1",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "theme_color": "#0d1117",
+    "background_color": "#0d1117",
+    "display": "standalone"
+}

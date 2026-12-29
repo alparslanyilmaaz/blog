@@ -1,0 +1,17 @@
+---
+layout: base.njk
+pagination:
+  data: collections.seriesNames
+  size: 1
+  alias: seriesName
+  addAllPagesToCollections: true
+permalink: "series/{{ seriesName | slug }}/"
+eleventyComputed:
+  title: "{{ seriesName }}"
+  description: '{{ seriesInfo[seriesName] or ("Posts in the " ~ seriesName ~ " series.") }}'
+---
+<a href="/series">← All series</a>
+<h1>{{ seriesName | escape }}</h1>
+{% if seriesInfo[seriesName] %}<p>{{ seriesInfo[seriesName] | escape }}</p>{% endif %}
+{% set entries = collections.posts | postsInSeries(seriesName) %}
+{% include "post-list.njk" %}

@@ -1,0 +1,138 @@
+---
+layout: base.njk
+description: "Alparslan Yilmaz, a full-stack software engineer in the Netherlands, writes about web development, AWS and the tools he builds."
+---
+
+<section class="intro">
+    <img src="/assets/pp.jpeg" alt="" width="800" height="800">
+    <div>
+        <h1>Alparslan Yilmaz</h1>
+        <p>I’m a software engineer in the Netherlands. At <a href="#experience">Studyportals</a>, I work across Vue, NestJS and AWS. Here I write about the systems I build and the occasional hardware project.</p>
+        <div class="links">
+            <a href="https://github.com/alparslanyilmaaz">GitHub ↗</a>
+            <a href="https://linkedin.com/in/alparslanylmaz">LinkedIn ↗</a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-head">
+        <h2>Recent writing</h2>
+        <a href="/posts">All writing →</a>
+    </div>
+    {% set entries = collections.posts.slice(0, 3) %}
+    {% include "post-list.njk" %}
+</section>
+
+<section id="experience">
+    <h2>Experience</h2>
+    <div class="experience-grid">
+
+        <details class="experience-card">
+            <summary class="experience-header">
+                <div class="experience-left">
+                    <span class="experience-title">Full Stack Developer</span>
+                    <span class="experience-company">Studyportals</span>
+                </div>
+                <div class="experience-right">
+                    <span class="experience-date">May 2023 – Present</span>
+                    <span class="experience-location">Eindhoven, Netherlands</span>
+                </div>
+            </summary>
+            <ul class="experience-description">
+                <li>Integrating new micro-frontends to improve modularity and maintainability.</li>
+                <li>Maintaining legacy applications developed with PHP.</li>
+                <li>Deploying, maintaining, and monitoring endpoints in AWS environments.</li>
+                <li>Ensuring scalability, reliability, and security of cloud-based services.</li>
+                <li>Actively working with Vue.js to create and enhance user interfaces.</li>
+                <li>Refactoring and optimizing existing codebases for improved performance.</li>
+                <li>Collaborating with cross-functional teams to define, design, and ship new features.</li>
+                <li>Staying updated with emerging technologies and applying them to improve development processes.</li>
+                <li>Creating system, unit, integration, and end-to-end tests using Jest and Cypress.</li>
+            </ul>
+        </details>
+
+        <details class="experience-card">
+            <summary class="experience-header">
+                <div class="experience-left">
+                    <span class="experience-title">Web Developer</span>
+                    <span class="experience-company">Dephion</span>
+                </div>
+                <div class="experience-right">
+                    <span class="experience-date">Jan 2022 – May 2023</span>
+                    <span class="experience-location">Geleen, Netherlands</span>
+                </div>
+            </summary>
+            <ul class="experience-description">
+                <li>Built visually stunning, high-end user interfaces that are intuitive and user-friendly.</li>
+                <li>Built Habtic HUB — a health article platform with a 3D model and lifestyle tips.</li>
+                <li>Built a management tool for administrators to invite users, set roles, and edit content.</li>
+                <li>Experienced with Framer Motion and GSAP for complex UI animations.</li>
+                <li>Cloned the Graphviz Visual Editor and added features that improved Data Science team efficiency by ~50%.</li>
+            </ul>
+        </details>
+
+        <details class="experience-card">
+            <summary class="experience-header">
+                <div class="experience-left">
+                    <span class="experience-title">Backend Lead & Developer</span>
+                    <span class="experience-company">Rappider</span>
+                </div>
+                <div class="experience-right">
+                    <span class="experience-date">Mar 2020 – Jan 2022</span>
+                    <span class="experience-location">Istanbul, Turkey</span>
+                </div>
+            </summary>
+            <ul class="experience-description">
+                <li>Developed secure and optimized endpoints for a Low Code platform.</li>
+                <li>Created Nunjucks templates for project exports and microservices to populate them.</li>
+                <li>Implemented Role-Based Access Control (RBAC) into the backend system.</li>
+                <li>Implemented JWT, Google Login, and Facebook Login via Passport.js.</li>
+                <li>Managed backend team — sprint planning, task assignment, and mentoring.</li>
+            </ul>
+        </details>
+
+        <details class="experience-card">
+            <summary class="experience-header">
+                <div class="experience-left">
+                    <span class="experience-title">Software Engineer</span>
+                    <span class="experience-company">Oredata</span>
+                </div>
+                <div class="experience-right">
+                    <span class="experience-date">Sep 2019 – Mar 2020</span>
+                    <span class="experience-location">Istanbul, Turkey</span>
+                </div>
+            </summary>
+            <ul class="experience-description">
+                <li>Managed ~15 million monthly traffic on mobile IVR channels.</li>
+                <li>Improved CI/CD pipeline with GitHub Actions, Terraform, and AWS services.</li>
+                <li>Worked on a CRM project to abstract B2C controls into the UI layer.</li>
+                <li>Delivered an efficient solution using React and Node.js.</li>
+            </ul>
+        </details>
+
+    </div>
+</section>
+
+<section>
+    <h2>Education</h2>
+    <div class="education-grid">
+
+        <div class="education-card">
+            <div class="education-left">
+                <span class="education-title">Computer Science &amp; Engineering</span>
+                <span class="education-school">Hochschule Schmalkalden</span>
+            </div>
+            <span class="education-date">2017 – 2018</span>
+        </div>
+
+        <div class="education-card">
+            <div class="education-left">
+                <span class="education-title">Computer Science</span>
+                <span class="education-school">Suleyman Demirel University</span>
+            </div>
+            <span class="education-date">2015 – 2019</span>
+        </div>
+
+    </div>
+</section>

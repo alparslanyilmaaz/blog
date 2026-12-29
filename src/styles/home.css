@@ -1,0 +1,49 @@
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 8rem;
+    align-items: center;
+    gap: 3rem;
+}
+.intro img {
+    grid-area: 1 / 2;
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+}
+.intro h1 { margin: 0 0 .25em }
+.intro p { font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.65 }
+.intro .links { justify-content: flex-start; margin-top: 1rem; color: var(--accent-primary) }
+section + section { margin-top: var(--section) }
+
+.experience-grid, .education-grid { margin-top: 1rem }
+.experience-card, .education-card { border-top: 1px solid var(--border-color) }
+.experience-header, .education-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.2rem;
+}
+.experience-header { cursor: pointer; list-style: none; grid-template-columns: 1fr auto 1rem }
+.experience-header::-webkit-details-marker { display: none }
+.experience-header::after { content: "+"; color: var(--accent-primary); font-size: 1.3rem }
+[open] .experience-header::after { content: "−" }
+.experience-header:hover .experience-title { color: var(--accent-primary) }
+.experience-right { text-align: right }
+.experience-title, .education-title { font-weight: 600 }
+.experience-company, .education-school, .experience-location, .experience-date, .education-date {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+.experience-description { font-size: 1rem; padding: 0 1rem 1.5rem 1.2rem }
+.experience-description li + li { margin-top: .5rem }
+@media (max-width: 42rem) {
+    .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem }
+    .intro img { width: 5rem }
+    .experience-header, .education-card { grid-template-columns: 1fr auto; gap: .3rem }
+    .experience-header::after { grid-area: 1 / 2 }
+    .experience-right, .education-date { grid-column: 1 / -1; text-align: left }
+    .experience-right span { display: inline }
+    .experience-location::before { content: " · " }
+}

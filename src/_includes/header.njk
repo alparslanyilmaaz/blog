@@ -1,0 +1,27 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+    <a class="mark" href="/" aria-label="{{ site.title }} home">
+        <img src="/assets/ay-midnight.webp" width="48" height="48" alt="">
+    </a>
+    <nav class="links" aria-label="Main">
+        <a href="/posts" {% if page.url.startsWith('/posts') or page.url.startsWith('/series') %}aria-current="true"{% endif %}>Writing</a>
+        <a href="/contact" {% if page.url.startsWith('/contact') %}aria-current="page"{% endif %}>Contact</a>
+        <button id="theme-toggle" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>
+            </svg>
+        </button>
+    </nav>
+</header>
+<script>
+    const toggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    toggle.onclick = () => {
+        const dark = root.dataset.theme !== 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        toggle.setAttribute('aria-pressed', dark);
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    };
+</script>
