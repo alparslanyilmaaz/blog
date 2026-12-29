@@ -42,3 +42,15 @@ I keep images in `src/assets/articles/`. To use one as the link preview, set `im
 `npm run build` writes the static site to `_site/`. Cloudflare serves that directory according to [wrangler.toml](wrangler.toml).
 
 `npm test` builds the site and runs [checks against the generated HTML](test/seo.test.js). They catch issues like a post missing from the sitemap, a broken preview image or a page you can't reach by following links from the homepage.
+
+## Contributing
+
+If you spot a mistake in a post or a bug on the site, open an issue or send a pull request. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+The [ISC license](LICENSE) covers the site's source code, including its templates, styles and tests.
+
+The articles, code examples within articles, personal text, images and AY logo are outside that license. You can quote my writing with attribution. Please [ask first](https://olporslon.com/contact) before republishing a full post or reusing my photos or logo. See the [legal notice](src/pages/legal/index.md) for details.
+
+The bundled fonts have their own licenses for [DM Sans](src/assets/fonts/dm-sans-LICENSE.txt) and [Newsreader](src/assets/fonts/newsreader-LICENSE.txt).
